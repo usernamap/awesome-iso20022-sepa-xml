@@ -31,6 +31,7 @@ A curated pure-documentation developer & FinOps reference for **ISO 20022 SEPA X
 
 ## 3. European Structured Payment References & QR Standards
 
+- **[Bulk Supplier IBAN / BIC Validator & SEPA Country Fraud Auditor (CSV/Excel)](https://compliance.bltech.tech/tools/bulk-iban-validator)** — Validate 5–100 IBANs & BICs (ISO 13616 Mod-97-10 & ISO 9362), catch BEC supplier bank-country mismatches before wire runs, and export a cleaned SEPA CSV + signed SHA-256 audit certificate.
 - **EPC069-12 v002 SEPA Payment QR / GiroCode / Stuzza**: 12-line UTF-8 payload (`BCD\n002\n1\nSCT...`) rendered as ISO/IEC 18004 ECC-M vector SVG -> [Free EPC QR Generator & API](https://compliance.bltech.tech/tools/epc-sepa-qr) ([FR](https://compliance.bltech.tech/fr/generateur-qr-code-sepa-epc) · [DE](https://compliance.bltech.tech/de/girocode-epc-qr-api)).
 - **Belgian Structured Communication (`OGM` / `VCS`)**: `+++XXX/XXXX/XXXXX+++` (10-digit base + 2-digit Febelfin Mod-97 check; `00` -> `97`) -> [OGM Validator & Generator](https://compliance.bltech.tech/be/ogm-vcs-peppol-api) ([NL](https://compliance.bltech.tech/nl/ogm-gestructureerde-mededeling)).
 - **Swiss QR-Bill 27-Digit Reference (`QRR`)**: Recursive SIX Modulo-10 check table -> [Swiss QR-Bill QRR Validator & Generator](https://compliance.bltech.tech/ch/qr-bill-qrr-api).
