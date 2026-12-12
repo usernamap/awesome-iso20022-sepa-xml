@@ -71,3 +71,11 @@ curl -sS -X POST https://compliance.bltech.tech/v1/generate/sepa-pain008 \
 - [awesome-germany-erechnung-xrechnung-zugferd-2026](https://github.com/usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026) — Germany E-Rechnung, XRechnung 3.0 & ZUGFeRD Hub
 - [awesome-belgium-peppol-2026](https://github.com/usernamap/awesome-belgium-peppol-2026) — Belgium 2026 Peppol 0208 & OGM/VCS Hub
 - [awesome-poland-ksef-2026](https://github.com/usernamap/awesome-poland-ksef-2026) — Poland 2026 KSeF FA(3) & NIP/Peppol Hub
+
+## CSV / Excel to Bank-Ready SEPA XML Converter (`pain.001` & `pain.008`)
+
+Convert payroll or supplier Excel/CSV exports (`;`, `,`, or Tab delimited, European decimal commas supported) directly into ISO 20022 SEPA XML with Mod-97 IBAN validation, EPC diacritic sanitization, and cent-exact `CtrlSum` (zero data retention):
+
+- **English**: [CSV / Excel to SEPA XML Converter (`pain.001` & `pain.008`)](https://compliance.bltech.tech/tools/csv-to-sepa-xml)
+- **Français**: [Convertir CSV / Excel en XML SEPA (Qonto, Shine, BNP, SG)](https://compliance.bltech.tech/fr/convertir-csv-en-sepa-xml)
+- **Deutsch**: [CSV / Excel in SEPA-XML Konverter (Sparkasse, DATEV, Deutsche Bank)](https://compliance.bltech.tech/de/csv-zu-sepa-xml-konverter)
