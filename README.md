@@ -2,8 +2,8 @@
 
 A curated pure-documentation developer & FinOps reference for **ISO 20022 SEPA XML** (`pain.001`, `pain.008`, `camt.053`, `camt.054`), **EPC069-12 / GiroCode SEPA Payment QR codes**, **EPC016-08 Creditor Identifiers (`ICS` / `Gläubiger-ID`)**, and European structured payment references (**Belgian OGM/VCS**, **Swiss 27-digit QRR**, **ISO 11649 SCOR RF**, **German Leitweg-ID**).
 
-> **Free Stateless Tools, REST API (OpenAPI 3.1) & Remote MCP (26 Read-Only Tools)**:
-> - **Interactive Web Studio (zero signup, zero storage)**: [compliance.bltech.tech](https://compliance.bltech.tech/) · [27 REST Endpoints Reference](https://compliance.bltech.tech/docs/api) · [1-Click Cursor/VS Code MCP Setup](https://compliance.bltech.tech/docs/mcp) · [Live Status & GDPR Trust Center](https://compliance.bltech.tech/status)
+> **BLTECH tools, REST API and [27 MCP tools](https://compliance.bltech.tech/docs/mcp)**
+> - [BLTECH tools](https://compliance.bltech.tech/) · [API examples](https://compliance.bltech.tech/docs/api) · [MCP configuration](https://compliance.bltech.tech/docs/mcp) · [Service status](https://compliance.bltech.tech/status)
 
 ---
 
@@ -40,40 +40,43 @@ A curated pure-documentation developer & FinOps reference for **ISO 20022 SEPA X
 
 ---
 
-## 4. Zero-Dependency Copy-Paste API Examples
+## 4. Try the statement reader
 
-### Parse & Reconcile an ISO 20022 `camt.053` / `camt.054` Bank Statement (cURL)
+**Reconcile the sample first.** [Open the CAMT viewer](https://compliance.bltech.tech/tools/camt053-viewer), load the CAMT.053 example and compare opening balance, booked entries and closing balance in each currency. Check whether every balance reconciles. A parsed file alone does not establish a payment.
+
+BLTECH operates this API. Without a key, a CAMT file can contain up to 10 entries. [Check current limits and plans](https://compliance.bltech.tech/pricing) before sending a larger file. Use synthetic data for these examples. Keep real bank statements and direct debit mandates out of test requests.
+
+### Read a sample CAMT.053 statement
+
+[Download the synthetic XML](https://github.com/usernamap/eu-b2b-compliance-mcp/blob/v2.28.8/examples/sample-camt053-v08.xml) and save the raw file as `sample-camt053-v08.xml`. Check the returned entries and `all_balances_reconciled` separately.
+
 ```bash
-curl -sS -X POST https://compliance.bltech.tech/v1/parse/sepa-camt \
+curl -q -fsS -X POST https://compliance.bltech.tech/v1/parse/sepa-camt \
   -H "Content-Type: application/xml" \
-  --data-binary @statement_camt053.xml
+  --data-binary @sample-camt053-v08.xml
 ```
 
-### Generate & Pre-Validate a SEPA Direct Debit `pain.008` File (cURL)
+### Generate test direct debit XML
+
+Prepare a reviewed `test-debits.json` following the [request template](https://compliance.bltech.tech/docs/api). Supply a synthetic creditor, mandate, collection date and debtor list. Replace the template values, enter amounts as numbers and check the mandate identifiers, dates and total. This request does not submit a collection to a bank.
+
 ```bash
-curl -sS -X POST https://compliance.bltech.tech/v1/generate/sepa-pain008 \
+curl -q -fsS -X POST https://compliance.bltech.tech/v1/generate/sepa-pain008 \
   -H "Content-Type: application/json" \
-  -d '{
-    "schema": "pain.008.001.02",
-    "scheme": "CORE",
-    "sequence_type": "RCUR",
-    "collection_date": "2026-12-20",
-    "creditor": { "name": "ACME SAS", "iban": "FR7630006000011234567890189", "creditor_id": "FR72ZZZ123456" },
-    "debits": [{ "debtor_name": "OVH SAS", "debtor_iban": "FR7630001007941234567890185", "mandate_id": "RUM-2026-001", "mandate_date": "2026-01-15", "amount": 120.50, "remittance_info": "SaaS Plan Dec 2026" }]
-  }'
+  --data-binary @test-debits.json
 ```
 
 ---
 
 ## 5. Related European 2026 E-Invoicing & Compliance Hubs
-- [eu-b2b-compliance-mcp](https://github.com/usernamap/eu-b2b-compliance-mcp) — Remote MCP (26 read-only tools), Claude Code Plugin, Postman v2.1 (26 requests) & n8n/Stripe kits
+- [eu-b2b-compliance-mcp](https://github.com/usernamap/eu-b2b-compliance-mcp) — Remote MCP (27 tools), Claude Code Plugin, Postman v2.1 (28 requests) & n8n/Stripe kits
 - [awesome-eu-peppol-einvoicing-2026](https://github.com/usernamap/awesome-eu-peppol-einvoicing-2026) — Pan-EU 2026 Peppol BIS 3.0 & EN 16931 Hub
 - [awesome-france-facturx-2026](https://github.com/usernamap/awesome-france-facturx-2026) — France 2026 Factur-X & PA/PDP Reform Hub
 - [awesome-germany-erechnung-xrechnung-zugferd-2026](https://github.com/usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026) — Germany E-Rechnung, XRechnung 3.0 & ZUGFeRD Hub
 - [awesome-belgium-peppol-2026](https://github.com/usernamap/awesome-belgium-peppol-2026) — Belgium 2026 Peppol 0208 & OGM/VCS Hub
 - [awesome-poland-ksef-2026](https://github.com/usernamap/awesome-poland-ksef-2026) — Poland 2026 KSeF FA(3) & NIP/Peppol Hub
 
-## CSV / Excel to Bank-Ready SEPA XML Converter (`pain.001` & `pain.008`)
+## CSV / Excel to SEPA XML Converter (`pain.001` & `pain.008`)
 
 Convert payroll or supplier Excel/CSV exports (`;`, `,`, or Tab delimited, European decimal commas supported) directly into ISO 20022 SEPA XML with Mod-97 IBAN validation, EPC diacritic sanitization, and cent-exact `CtrlSum` (zero data retention):
 
